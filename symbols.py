@@ -45,6 +45,23 @@ def sym(*groups, solids=()):
     return union(*parts).transform(1 / K, 0, 0, 1 / K)
 
 
+def turned(data, deg, scale=1.0, dy=0.0):
+    """Path data turned by deg about the box's centre and scaled there, dy first moving it down: for a symbol drawn
+    upright that stands at a slant, as a paper clip lies on a page."""
+    p = Path()
+    parse_path(data, p.getPen())
+    a = math.radians(deg)
+    c, s = math.cos(a) * scale, math.sin(a) * scale
+    return p.transform(1, 0, 0, 1, -12, -12 + dy).transform(c, s, -s, c, 12, 12)
+
+
+def sym_path(p, cove=0.0):
+    """sym for a Path already placed on the grid, as turned() gives one."""
+    p = p.transform(K, 0, 0, K)
+    p.stroke(S * K, LineCap.BUTT_CAP, LineJoin.ROUND_JOIN, 4)
+    return cast(_clean(p), 0.15 * K, cove * K).transform(1 / K, 0, 0, 1 / K)
+
+
 def _arc(cx, cy, r, half):
     s, c = math.sin(math.radians(half)), math.cos(math.radians(half))
     return f"M{cx - r * s:.2f} {cy - r * c:.2f} A{r} {r} 0 0 1 {cx + r * s:.2f} {cy - r * c:.2f}"
@@ -134,6 +151,7 @@ def filled():
         "record": solid(C(12, 12, 8.6), holes=[disc(12, 12, 5.4)], extra=[disc(12, 12, 3.4)]),
         "battery": solid(R(2, 7, 18.6, 17, 2.8), extra=[("M21.4 10.2 V13.8", 0)]),
         "windows": solid(R(3, 9, 16, 20, 2.8), extra=[("M9 9 V7.8 A2.8 2.8 0 0 1 11.8 5 H18.2 A2.8 2.8 0 0 1 21 7.8 V12.2 A2.8 2.8 0 0 1 18.2 15 H16", 0)]),
+        "star": solid("M12 3.6 L14.5 9 L20.4 9.7 L16 13.7 L17.2 19.6 L12 16.6 L6.8 19.6 L8 13.7 L3.6 9.7 L9.5 9 Z", cove=0.3),
         "notch": solid("M5.8 5.5 H7.6 A1.2 1.2 0 0 1 8.8 6.7 V7.6 A1.8 1.8 0 0 0 10.6 9.4 H13.4 A1.8 1.8 0 0 0 15.2 7.6 V6.7 A1.2 1.2 0 0 1 16.4 5.5 H18.2 "
                        "A2.8 2.8 0 0 1 21 8.3 V15.7 A2.8 2.8 0 0 1 18.2 18.5 H5.8 A2.8 2.8 0 0 1 3 15.7 V8.3 A2.8 2.8 0 0 1 5.8 5.5 Z"),
     })
@@ -253,6 +271,9 @@ def symbols():
         "zoom-in": sym((C(10.2, 10.2, 6.2) + " M14.6 14.6 L20.4 20.4", JOINT), ("M10.2 7.4 V13 M7.4 10.2 H13", 0)),
         "vpn-off": off(sym((C(7.8, 12, 4.4) + " M12.2 12 H20.6 V15.8 M16.4 12 V15.2", 0.5))),
         "star": sym(("M12 3.6 L14.5 9 L20.4 9.7 L16 13.7 L17.2 19.6 L12 16.6 L6.8 19.6 L8 13.7 L3.6 9.7 L9.5 9 Z", 0.3)),
+        # paper clip (2026-12-05, for a mail's attachments): two legs and two bends, the inner leg ending short of the
+        # outer one, drawn upright and laid at 45 degrees; link stays the chain
+        "paper_clip": sym_path(turned("M17.5 8.5 V15 A5.5 5.5 0 0 1 6.5 15 V6.5 A3.25 3.25 0 0 1 13 6.5 V15", 45, 0.92, 0.25)),
         "link": sym(("M10.4 7.4 H7.6 A4.6 4.6 0 0 0 7.6 16.6 H10.4 M13.6 7.4 H16.4 A4.6 4.6 0 0 1 16.4 16.6 H13.6 M8.6 12 H15.4", 0)),
         # wave 2 (2026-10-02): the rest of what the shell shows
         "hand": sym(("M8.4 12.6 V6.6 A1.3 1.3 0 0 1 11 6.6 V11.4 M11 11.4 V5 A1.3 1.3 0 0 1 13.6 5 V11.4 M13.6 11.4 V6 A1.3 1.3 0 0 1 16.2 6 V12 "

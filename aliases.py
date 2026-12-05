@@ -76,7 +76,7 @@ MATERIAL = {
     "sd_card": "drive", "usb": "drive", "loop": "repeat", "repeat_one": "repeat", "accessibility_new": "user", "artist": "user",
     "instant_mix": "settings", "settings_suggest": "settings", "settings_applications": "settings", "power_off": "power",
     "mode_off_on": "power", "assistant": "sparkle", "auto_mode": "sparkle", "desktop_access_disabled": "desktop",
-    "tv_displays": "desktop", "frame_person_mic": "mic", "attach_file": "link", "schedule_send": "send",
+    "tv_displays": "desktop", "frame_person_mic": "mic", "attach_file": "paper_clip", "schedule_send": "send",
     "horizontal_rule": "minus", "step": "forward", "steps": "list", "difference": "layers", "autofps_select": "speed",
     "auto_awesome_mosaic": "grid", "video_template": "video", "border_style": "corner", "my_location_off": "target",
     "wb_twilight": "night", "arrow_selector_tool": "pointer",
